@@ -1,5 +1,7 @@
 name: Update packages (reusable)
 
+permissions: {}
+
 on:
   workflow_call:
     inputs:
@@ -34,6 +36,8 @@ jobs:
   update_packages:
     name: Update packages
     runs-on: windows-latest
+    permissions:
+      contents: write
     outputs:
       hasChanges: ${{ steps.verify-changed-files.outputs.files_changed }}
       branch: ${{ steps.branch.outputs.name }}
@@ -114,6 +118,9 @@ jobs:
     runs-on: ubuntu-latest
     needs: update_packages
     if: needs.update_packages.outputs.hasChanges == 'true'
+    permissions:
+      contents: read
+      pull-requests: write
 
     steps:
       - name: Generate a token
@@ -126,9 +133,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
+          repository: ${{ github.repository }}
           fetch-depth: 0
           token: ${{ steps.generate_token.outputs.token }}
-          ref: ${{ needs.update_packages.outputs.branch }}
+          ref: refs/heads/${{ needs.update_packages.outputs.branch }}
 
       - name: Create pull request
         uses: devops-infra/action-pull-request@v0.6.0
