@@ -76,7 +76,9 @@ jobs:
         uses: nuget/setup-nuget@v2
 
       - name: Create branch
-        run: git checkout -b ${{ steps.branch.outputs.name }}
+        env:
+          BRANCH_NAME: ${{ steps.branch.outputs.name }}
+        run: git checkout -b "$BRANCH_NAME"
 
       - name: NuGet restore
         run: nuget restore "${{ env.solution }}"
