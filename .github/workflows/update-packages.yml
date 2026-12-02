@@ -81,10 +81,16 @@ jobs:
         run: git checkout -b "$BRANCH_NAME"
 
       - name: NuGet restore
-        run: nuget restore "${{ env.solution }}"
+        shell: bash
+        env:
+          SOLUTION: ${{ env.solution }}
+        run: nuget restore "$SOLUTION"
 
       - name: Update NuGet packages
-        run: nuget update "${{ env.solution }}" -FileConflictAction Ignore
+        shell: bash
+        env:
+          SOLUTION: ${{ env.solution }}
+        run: nuget update "$SOLUTION" -FileConflictAction Ignore
 
       - name: Setup Git config
         run: |
