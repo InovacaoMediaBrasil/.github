@@ -60,8 +60,10 @@ jobs:
         run: echo "name=feature/update_dependencies_$RUN_NUMBER" >> "$GITHUB_OUTPUT"
 
       - name: Set solution name
+        env:
+          INPUT_SOLUTION: ${{ inputs.solution }}
         run: |
-          $solution = "${{ inputs.solution }}"
+          $solution = $env:INPUT_SOLUTION
           if ([string]::IsNullOrWhiteSpace($solution)) {
             $solution = (Get-ChildItem -Path .\* -Include *.sln | Select-Object -First 1).Name
           }
