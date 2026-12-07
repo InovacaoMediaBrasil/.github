@@ -139,7 +139,7 @@ jobs:
           ref: refs/heads/${{ needs.update_packages.outputs.branch }}
 
       - name: Create pull request
-        uses: devops-infra/action-pull-request@ff118b4a7c24bac5a3c95acef59e9edd1fc37890 # v0.6.0
+        uses: devops-infra/action-pull-request@1d8aa3c4a6060a1410641f700f91353af65cc94b # v1.4.0
         with:
           github_token: ${{ steps.generate_token.outputs.token }}
           source_branch: ${{ needs.update_packages.outputs.branch }}
